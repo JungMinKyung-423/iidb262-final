@@ -8,5 +8,52 @@
 body {
   word-break: keep-all;
   margin: 0;
-  background: red;
+}
+
+.section {
+}
+
+.wrapper {
+  padding-block: 1.25rem;
+  background: rgb(230, 230, 234);
+  max-width: 80rem;
+  padding-inline: 2.5rem;
+  margin-inline: auto;
+}
+
+.flow > *:has(+ *) {
+  margin-block-end: 1em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.grid-box {
+  max-width: 18.75rem;
+  background: oklch(0.45 0.2 250);
+  color: oklch(0.9 0.05 250);
+  font-size: 1.25rem;
+  font-weight: 700;
+  align-content: center;
+  text-align: center;
+  aspect-ratio: 1 / 1;
+  transition:
+    background 300ms ease-out,
+    color 300ms ease-out;
+
+  &:hover {
+    background: oklch(0.6 0.2 250);
+    background: oklch(1 0 30);
+  }
+
+  &.selected {
+    background: white;
+    color: black;
+    &:hover {
+      background: black;
+      color: white;
+    }
+  }
 }
