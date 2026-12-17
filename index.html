@@ -9,14 +9,169 @@
     <script src="./script/toggle.js" defer></script>
   </head>
   <body>
-    <div class="wrapper flow">
-      <h1>래퍼 공간 내부입니다</h1>
-      <div class="grid">
-        <div class="grid-box selected">1</div>
-        <div class="grid-box">2</div>
-        <div class="grid-box">3</div>
+    <!-- 메인 포스터 -->
+    <section class="main">
+      <img class="main-img" src="./images/main.jpg" alt="메인 이미지" />
+      <div class="main-text">
+        <div>
+          <h1>Brancusi</h1>
+          <p class="subtitle">The Artist and His Studio</p>
+          <p class="date">October 25, 2026–February 27, 2027<br />MoMA</p>
+        </div>
+        <p class="artists">Constantin Brancusi<br />Man Ray</p>
       </div>
-    </div>
-    <div class="box">박스내부입니다</div>
+    </section>
+
+    <!-- 전시 소개 -->
+    <section class="studio">
+      <!-- 1. 고정되는 글 -->
+      <div class="studio-left">
+        <div class="studio-text">
+          <h2>Inside Brancusi's Studio</h2>
+          <div class="studio-about">
+            <h3>About the Exhibition</h3>
+            <p>
+              이번 대규모 전시는 파리 브랑쿠시 작업실의 조각들을 MoMA의 이름난
+              브랑쿠시 소장품, 그리고 뉴욕 지역에서 대여한 주요 작품들과
+              한자리에 모아 서로 대화하게 합니다. 이를 통해 브랑쿠시의 조각을
+              새로운 시각으로 조명하고, 그의 작업실이 작업과 놀이, 발명의
+              공간이었음을 보여줍니다. 나아가 극도로 단순한 형태로 20세기 조각을
+              새롭게 정의한 예술가의 모습을 친밀하면서도 입체적으로 그려냅니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 사진 -->
+
+      <figure class="studio-photos">
+        <div class="photo-list" tabindex="0">
+          <img
+            class="wide"
+            src="./images/Installation views of the exhibition1.jpg"
+            alt="전시 제목이 벽에 비치는 전시장 입구"
+          />
+          <img
+            class="tall"
+            src="./images/Installation views of the exhibition2.jpg"
+            alt="흰 원형 좌대 위에 놓인 조각들"
+          />
+          <img
+            class="tall"
+            src="./images/Installation views of the exhibition3.jpg"
+            alt="영상이 상영되는 전시 공간"
+          />
+          <img
+            class="wide"
+            src="./images/Installation views of the exhibition4.jpg"
+            alt="작업 도구가 걸린 벽과 조각"
+          />
+        </div>
+        <figcaption>
+          Installation views of the exhibition<br />
+          "Brancusi: The Artist and His Studio"
+        </figcaption>
+      </figure>
+
+      <!-- 3. 관람 정보 -->
+      <div class="studio-visit">
+        <h3>MoMA, Floor 6</h3>
+        <p>
+          The Steven and Alexandra<br />Cohen Center for<br />Special
+          Exhibitions
+        </p>
+        <p class="price">
+          Adults $30, seniors (65+) $22,<br />students $17, 16 and under free
+        </p>
+        <p class="credits">
+          기획 Anne Umland, Mia Matthias, Samantha Small<br />
+          협력 Centre Pompidou<br />
+          후원 Hyundai Card, Romanian Cultural Institute, and others
+        </p>
+      </div>
+    </section>
+    <!-- 작품 투어 -->
+    <section class="tour">
+      <h2>Reimagining Brancusi:<br />A Journey Through Art</h2>
+      <p class="tour-text">
+        MoMA 소장품을 둘러보는 이 자율 관람 투어를 통해 콘스탄틴 브랑쿠시의
+        예술이 선사하는 "가능성의 안내서"를 탐험해 보세요.
+      </p>
+
+      <div class="tour-works">
+        <!-- 큰 사진 -->
+        <figure class="work">
+          <img
+            src="./images/work-1.jpg"
+            alt="검은 금속판과 철사로 만든 모빌 조각"
+          />
+          <figcaption>
+            <h3>Alexander Calder's <em>Spider</em></h3>
+            <p class="work-place">Floor 5, Gallery 522</p>
+            <p class="work-info">
+              Alexander Calder. <em>Spider</em>. 1939. Painted sheet aluminum,
+              steel rod, and steel wire
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- 작은 사진 3장 -->
+        <figure class="work">
+          <img
+            src="./images/work-2.jpg"
+            alt="두 개의 원판이 겹친 짙은 나무 조각"
+          />
+          <figcaption>
+            <h3>Barbara Hepworth's <em>Disks in Echelon</em></h3>
+            <p class="work-place">Floor 5, Gallery 520</p>
+            <p class="work-info">
+              Barbara Hepworth. <em>Disks in Echelon</em>. 1935. Padouk wood
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="work">
+          <img
+            src="./images/work-4.jpg"
+            alt="노란 벽 위에서 분홍빛과 노란빛을 내는 십자 모양 형광등"
+          />
+          <figcaption>
+            <h3>Dan Flavin's <em>untitled</em></h3>
+            <p class="work-place">Floor 4, Gallery 413</p>
+            <p class="work-info">
+              Dan Flavin. <em>untitled</em>. 1969. Fluorescent light and metal
+              fixtures
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="work">
+          <img
+            src="./images/work-5.jpg"
+            alt="금속 골조에 블라인드와 전구, 생활용품을 매단 설치 작품"
+          />
+          <figcaption>
+            <h3>Haegue Yang's <em>Sallim</em></h3>
+            <p class="work-place">Floor 2, Gallery 206</p>
+            <p class="work-info">
+              Haegue Yang. <em>Sallim</em>. 2009. Steel frame, aluminum venetian
+              blinds, light bulbs, and other materials
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <a class="tour-more">View More</a>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+      <p>
+        MoMA<br />
+        11 West 53 Street, Manhattan, NY 10019<br />
+        10:30 a.m.–5:30 p.m., Fridays until 8:30 p.m. (holiday hours differ)
+      </p>
+      <p class="copyright">MoMA<br />© 2026 The Museum of Modern Art</p>
+    </footer>
   </body>
 </html>

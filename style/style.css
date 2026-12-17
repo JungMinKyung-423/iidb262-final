@@ -1,59 +1,337 @@
+/* ---------- 타입 스케일 ---------- */
+:root {
+  --base: 1.125rem; /* 18px */
+  --mult: 1.333;
+
+  --fs--1: calc(var(--base) * pow(var(--mult), -1));
+  --fs-0: calc(var(--base) * pow(var(--mult), 0));
+  --fs-1: calc(var(--base) * pow(var(--mult), 1));
+  --fs-2: calc(var(--base) * pow(var(--mult), 2));
+  --fs-3: calc(var(--base) * pow(var(--mult), 3));
+  --fs-4: calc(var(--base) * pow(var(--mult), 4));
+  --fs-5: calc(var(--base) * pow(var(--mult), 5));
+  --fs-6: calc(var(--base) * pow(var(--mult), 6));
+}
+@media (max-width: 768px) {
+  :root {
+    --base: 1.0625rem; /* 17px */
+    --mult: 1.25;
+  }
+}
+@media (max-width: 500px) {
+  :root {
+    --base: 1rem; /* 16px */
+    --mult: 1.2;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.15;
+}
+h1 {
+  font-size: var(--fs-6);
+}
+h2 {
+  font-size: var(--fs-3);
+}
+h3 {
+  font-size: var(--fs-1);
+}
+
+/* ---------- 기본 설정 ---------- */
 *,
 *::before,
 *::after {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
-
 body {
+  font-family: Helvetica, "Helvetica Neue", "Noto Sans KR", sans-serif;
+  font-size: var(--fs-0);
+  line-height: 1.5;
   word-break: keep-all;
-  margin: 0;
 }
 
-.section {
+img {
+  display: block;
+  max-width: 100%;
 }
 
-.wrapper {
-  padding-block: 1.25rem;
-  background: rgb(230, 230, 234);
-  max-width: 80rem;
+/* 좌우 여백 */
+.studio,
+.tour,
+.footer {
   padding-inline: 2.5rem;
-  margin-inline: auto;
 }
 
-.flow > *:has(+ *) {
-  margin-block-end: 1em;
-}
-
-.grid {
+/* ---------- 메인 포스터 ---------- */
+.main {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
+  color: #fff;
 }
-.grid-box {
-  max-width: 18.75rem;
-  background: oklch(0.45 0.2 250);
-  color: oklch(0.9 0.05 250);
-  font-size: 1.25rem;
+.main-img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.main-text {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem;
+}
+.subtitle {
+  font-size: var(--fs-3);
   font-weight: 700;
-  align-content: center;
-  text-align: center;
-  aspect-ratio: 1 / 1;
-  transition:
-    background 300ms ease-out,
-    color 300ms ease-out;
+  line-height: 1.2;
+}
+.date {
+  margin-top: 1em;
+  font-size: var(--fs-1);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.artists {
+  font-size: var(--fs-1);
+  line-height: 1.4;
+}
 
-  &:hover {
-    background: oklch(0.6 0.2 250);
-    background: oklch(1 0 30);
+/* ---------- 전시 소개 ---------- */
+.studio {
+  display: grid;
+  grid-template-columns: 1fr 42%; /* 글 | 사진 */
+  gap: 4rem 3.5rem; /* 위아래 | 좌우 */
+  padding-top: 2.5rem;
+}
+
+/* 왼쪽 글 고정 */
+.studio-text {
+  position: sticky;
+  top: 2.5rem; /* 화면 위에서 40px 떨어진 곳에 고정 */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* 제목은 위, 설명은 아래 */
+  min-height: min(100svh - 5rem, 49rem);
+}
+.studio-about {
+  margin-top: 2.5rem;
+}
+.studio-about p {
+  max-width: 27em;
+  margin-top: 1.5rem;
+  font-size: var(--fs-0);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* 오른쪽 사진 */
+.photo-list {
+  display: grid;
+  gap: 2.75rem; /* 전시장 사진 사이 */
+}
+.photo-list img {
+  object-fit: cover;
+}
+.photo-list .wide {
+  aspect-ratio: 16 / 9;
+}
+.photo-list .tall {
+  aspect-ratio: 4 / 3;
+}
+.studio-photos figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--fs-0);
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* 관람 정보 */
+.studio-visit p {
+  margin-top: 0.5rem;
+  line-height: 1.2;
+}
+.studio-visit .price {
+  margin-top: 1.5rem;
+}
+.studio-visit .credits {
+  margin-top: 1.5rem;
+  font-size: var(--fs--1);
+  line-height: 1.8;
+}
+
+/* ---------- 작품 투어 ---------- */
+.tour {
+  display: flex;
+  flex-direction: column;
+  padding-block: 8rem 5rem; /* 위 | 아래 */
+}
+.tour h2 {
+  font-size: var(--fs-2); /* 작품 투어 제목 크기 */
+  line-height: 1.4;
+}
+.tour-text {
+  margin-top: 1.25rem; /* 제목과 글 사이 */
+  font-size: var(--fs-0);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* 큰 사진 1장 + 아래 작은 사진 3장 */
+.tour-works {
+  display: grid;
+  grid-template-columns: 1.41fr 0.96fr 1.36fr; /* 작은 사진 3장의 너비 비율 */
+  gap: 2.75rem; /* 작품 사진 사이 */
+  margin-top: 2rem; /* 글과 사진 사이 */
+}
+.work:first-child {
+  grid-column: 1 / -1; /* 첫 번째 작품은 세 칸을 모두 차지 */
+}
+.tour-works img {
+  width: 100%;
+}
+.work + .work img {
+  height: 23.7vw; /* 작은 사진 3장의 높이를 똑같이 */
+  object-fit: cover;
+}
+.work figcaption {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.work + .work h3 {
+  min-height: 2.3em; /* 제목이 한 줄이어도 아래 글 줄 맞춤 */
+}
+.work-place {
+  margin-top: 0.5rem;
+  font-size: var(--fs-0);
+  line-height: 1.3;
+}
+.work-info {
+  display: none; /* 태블릿에서만 보이는 설명 */
+}
+
+/* View More 버튼: 세 화면 모두 이 코드 하나로 */
+.tour-more {
+  align-self: end; /* 오른쪽 끝 */
+  margin-top: 4rem;
+  padding: 1rem 1.8rem;
+  background: #d9d9d9;
+  font-size: var(--fs-0);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 푸터 ---------- */
+.footer {
+  padding-block: 5rem;
+  color: #fff;
+  background: #4c4c4c;
+}
+.copyright {
+  margin-top: 1.75rem;
+  font-size: var(--fs-1);
+  font-weight: 700;
+}
+
+/* ---------- 태블릿 (768 이하) ---------- */
+@media (max-width: 768px) {
+  /* 1. 전시 소개: 2단 → 1단, 글 고정 풀기 */
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-text {
+    position: static;
+    min-height: 0;
+  }
+  .studio-about p {
+    max-width: none;
   }
 
-  &.selected {
-    background: white;
-    color: black;
-    &:hover {
-      background: black;
-      color: white;
-    }
+  /* 2. 전시장 사진과 작품: 가로로 스크롤 */
+  .photo-list,
+  .tour-works {
+    display: flex;
+    margin-right: -2.5rem; /* 오른쪽은 화면 끝까지 */
+    padding-right: 2.5rem;
+    overflow-x: auto; /* 넘치는 사진은 옆으로 밀어서 보기 */
+    scrollbar-width: none;
+  }
+
+  /* 3. 전시장 사진 */
+  .photo-list img {
+    flex: none; /* 사진이 찌그러지지 않게 */
+    height: 24vw;
+  }
+
+  /* 4. 작품 투어 */
+  .work {
+    flex: none;
+    width: min-content; /* 설명글 너비를 사진에 맞추기 */
+  }
+  .tour-works .work img {
+    width: auto;
+    max-width: none;
+    height: 62vw;
+  }
+  .work h3,
+  .work-place {
+    display: none;
+  }
+  .work-info {
+    display: block;
+    color: #767676;
+    font-size: var(--fs--1);
+  }
+}
+
+/* ---------- 모바일 (500 이하) ---------- */
+@media (max-width: 500px) {
+  /* 1. 가로 스크롤 풀기 */
+  .photo-list,
+  .tour-works {
+    display: block;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  /* 2. 전시장 사진 1장 + 가운데 아이콘 */
+  .photo-list {
+    position: relative; /* 아이콘 위치의 기준 */
+  }
+  .photo-list::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2.5rem;
+    height: 2.5rem;
+    background: url("../images/icon-photos.svg") center / contain no-repeat;
+  }
+  .photo-list img {
+    height: auto;
+  }
+  .photo-list img + img {
+    display: none;
+  }
+
+  /* 3. 작품 투어: 메인 사진 1장만 */
+  .work {
+    width: auto;
+  }
+  .tour-works .work img {
+    width: 100%;
+    height: auto;
+  }
+  .work + .work,
+  .work figcaption {
+    display: none;
   }
 }
