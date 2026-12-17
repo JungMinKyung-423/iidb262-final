@@ -61,7 +61,6 @@ img {
   max-width: 100%;
 }
 
-/* 좌우 여백 */
 .studio,
 .tour,
 .footer {
@@ -71,7 +70,7 @@ img {
 /* ---------- 상단 바 ---------- */
 .header {
   display: flex;
-  justify-content: space-between; /* 로고는 왼쪽, 메뉴는 오른쪽 */
+  justify-content: space-between;
   align-items: center;
   padding: 0.75rem 2.5rem;
   font-weight: 700;
@@ -79,7 +78,7 @@ img {
 .menu {
   display: flex;
   align-items: center;
-  gap: 1.5rem; /* 메뉴 사이 간격 */
+  gap: 1.5rem;
 }
 .menu-button {
   padding: 0.25rem 0.75rem;
@@ -123,18 +122,17 @@ img {
 /* ---------- 전시 소개 ---------- */
 .studio {
   display: grid;
-  grid-template-columns: 1fr 42%; /* 글 | 사진 */
-  gap: 4rem 3.5rem; /* 위아래 | 좌우 */
+  grid-template-columns: 1fr 42%;
+  gap: 4rem 3.5rem;
   padding-top: 2.5rem;
 }
 
-/* 왼쪽 글 고정 */
 .studio-text {
   position: sticky;
-  top: 2.5rem; /* 화면 위에서 40px 떨어진 곳에 고정 */
+  top: 2.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* 제목은 위, 설명은 아래 */
+  justify-content: space-between;
   min-height: min(100svh - 5rem, 49rem);
 }
 .studio-about {
@@ -151,7 +149,7 @@ img {
 /* 오른쪽 사진 */
 .photo-list {
   display: grid;
-  gap: 2.75rem; /* 전시장 사진 사이 */
+  gap: 2.75rem;
 }
 .photo-list img {
   object-fit: cover;
@@ -187,14 +185,14 @@ img {
 .tour {
   display: flex;
   flex-direction: column;
-  padding-block: 8rem 5rem; /* 위 | 아래 */
+  padding-block: 8rem 5rem;
 }
 .tour h2 {
-  font-size: var(--fs-2); /* 작품 투어 제목 크기 */
+  font-size: var(--fs-2);
   line-height: 1.4;
 }
 .tour-text {
-  margin-top: 1.25rem; /* 제목과 글 사이 */
+  margin-top: 1.25rem;
   font-size: var(--fs-0);
   font-weight: 700;
   line-height: 1.4;
@@ -204,18 +202,20 @@ img {
 /* 큰 사진 1장 + 아래 작은 사진 3장 */
 .tour-works {
   display: grid;
-  grid-template-columns: 1.41fr 0.96fr 1.36fr; /* 작은 사진 3장의 너비 비율 */
-  gap: 2.75rem; /* 작품 사진 사이 */
-  margin-top: 2rem; /* 글과 사진 사이 */
+  grid-template-columns: 1.41fr 0.96fr 1.36fr;
+  gap: 2.75rem;
+  margin-top: 2rem;
 }
 .work:first-child {
-  grid-column: 1 / -1; /* 첫 번째 작품은 세 칸을 모두 차지 */
+  grid-column: 1 / -1;
 }
 .tour-works img {
   width: 100%;
+  height: 40rem;
+  object-fit: cover;
 }
 .work + .work img {
-  height: 23.7vw; /* 작은 사진 3장의 높이를 똑같이 */
+  height: 23.7vw;
   object-fit: cover;
 }
 .work figcaption {
@@ -224,7 +224,7 @@ img {
   line-height: 1.4;
 }
 .work + .work h3 {
-  min-height: 2.3em; /* 제목이 한 줄이어도 아래 글 줄 맞춤 */
+  min-height: 2.3em;
 }
 .work-place {
   margin-top: 0.5rem;
@@ -232,12 +232,12 @@ img {
   line-height: 1.3;
 }
 .work-info {
-  display: none; /* 태블릿에서만 보이는 설명 */
+  display: none;
 }
 
-/* View More 버튼: 세 화면 모두 이 코드 하나로 */
+/* View More 버튼 */
 .tour-more {
-  align-self: end; /* 오른쪽 끝 */
+  align-self: end;
   margin-top: 4rem;
   padding: 1rem 1.8rem;
   background: #d9d9d9;
@@ -260,7 +260,6 @@ img {
 
 /* ---------- 태블릿 (768 이하) ---------- */
 @media (max-width: 768px) {
-  /* 1. 전시 소개: 2단 → 1단, 글 고정 풀기 */
   .studio {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -272,26 +271,25 @@ img {
     max-width: none;
   }
 
-  /* 2. 전시장 사진과 작품: 가로로 스크롤 */
   .photo-list,
   .tour-works {
     display: flex;
-    margin-right: -2.5rem; /* 오른쪽은 화면 끝까지 */
+    margin-right: -2.5rem;
     padding-right: 2.5rem;
-    overflow-x: auto; /* 넘치는 사진은 옆으로 밀어서 보기 */
+    overflow-x: auto;
     scrollbar-width: none;
   }
 
-  /* 3. 전시장 사진 */
+  /* 전시장 사진 */
   .photo-list img {
-    flex: none; /* 사진이 찌그러지지 않게 */
+    flex: none;
     height: 24vw;
   }
 
-  /* 4. 작품 투어 */
+  /* 작품 투어 */
   .work {
     flex: none;
-    width: min-content; /* 설명글 너비를 사진에 맞추기 */
+    width: min-content;
   }
   .tour-works .work img {
     width: auto;
@@ -311,7 +309,6 @@ img {
 
 /* ---------- 모바일 (500 이하) ---------- */
 @media (max-width: 500px) {
-  /* 0. 상단 바: 좁은 화면에 맞게 작게 */
   .header {
     font-size: var(--fs--1);
   }
@@ -321,7 +318,7 @@ img {
   .menu-button {
     padding: 0.25rem 0.5rem;
   }
-  /* 1. 가로 스크롤 풀기 */
+
   .photo-list,
   .tour-works {
     display: block;
@@ -329,9 +326,8 @@ img {
     padding-right: 0;
   }
 
-  /* 2. 전시장 사진 1장 + 가운데 아이콘 */
   .photo-list {
-    position: relative; /* 아이콘 위치의 기준 */
+    position: relative;
   }
   .photo-list::after {
     content: "";
@@ -350,7 +346,6 @@ img {
     display: none;
   }
 
-  /* 3. 작품 투어: 메인 사진 1장만 */
   .work {
     width: auto;
   }
