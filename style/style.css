@@ -68,6 +68,24 @@ img {
   padding-inline: 2.5rem;
 }
 
+/* ---------- 상단 바 ---------- */
+.header {
+  display: flex;
+  justify-content: space-between; /* 로고는 왼쪽, 메뉴는 오른쪽 */
+  align-items: center;
+  padding: 0.75rem 2.5rem;
+  font-weight: 700;
+}
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* 메뉴 사이 간격 */
+}
+.menu-button {
+  padding: 0.25rem 0.75rem;
+  background: #d9d9d9;
+}
+
 /* ---------- 메인 포스터 ---------- */
 .main {
   display: grid;
@@ -293,6 +311,16 @@ img {
 
 /* ---------- 모바일 (500 이하) ---------- */
 @media (max-width: 500px) {
+  /* 0. 상단 바: 좁은 화면에 맞게 작게 */
+  .header {
+    font-size: var(--fs--1);
+  }
+  .menu {
+    gap: 0.75rem;
+  }
+  .menu-button {
+    padding: 0.25rem 0.5rem;
+  }
   /* 1. 가로 스크롤 풀기 */
   .photo-list,
   .tour-works {
